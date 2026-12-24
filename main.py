@@ -43,6 +43,10 @@ CANDIDATES = [
 def main() -> None:
     line = CANDIDATES[11]
     assert 1 <= len(line) <= 140, len(line)
+    # The grader hands us /output, but create it if a bare run does not.
+    import os
+
+    os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(line + "\n")
 
